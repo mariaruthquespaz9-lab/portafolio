@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #151515;
+    --card: #1a1a1a;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8ff00;
+    --accent2: #7b5ea7;
+    --text: #f0f0f0;
+    --muted: #888;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 3rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #0d0d0d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.2rem;
+    max-width: 700px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0d0d;
+    border: none;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-body);
+    font-size: 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+  /* FILTERS */
+  .filters-section {
+    padding: 0 3rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .filter-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .pill {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    transition: all 0.2s;
+  }
+  .pill:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .pill.active { background: var(--accent); color: #0d0d0d; border-color: var(--accent); font-weight: 500; }
+
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    color: var(--muted);
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+  }
+  #search {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px 8px 36px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #search:focus { border-color: rgba(255,255,255,0.25); }
+  #search::placeholder { color: var(--muted); }
+
+  /* GRID */
+  .grid-section {
+    padding: 0 3rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* PROJECT CARD */
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+
+  .card-thumb {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-thumb-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+  }
+
+  .card-thumb-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+  }
+
+  .thumb-web { background: linear-gradient(135deg, #1a2a1a 0%, #0d1a2a 100%); }
+  .thumb-web::before { background: radial-gradient(circle at 30% 50%, #c8ff00 0%, transparent 60%); }
+  .thumb-mobile { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+  .thumb-mobile::before { background: radial-gradient(circle at 70% 30%, #7b5ea7 0%, transparent 60%); }
+  .thumb-data { background: linear-gradient(135deg, #1a0d2e 0%, #2a1a0d 100%); }
+  .thumb-data::before { background: radial-gradient(circle at 50% 70%, #ff6b35 0%, transparent 60%); }
+  .thumb-design { background: linear-gradient(135deg, #0d1a1a 0%, #1a0d0d 100%); }
+  .thumb-design::before { background: radial-gradient(circle at 60% 40%, #ff9ff3 0%, transparent 60%); }
+  .thumb-other { background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); }
+  .thumb-other::before { background: radial-gradient(circle at 40% 60%, #54a0ff 0%, transparent 60%); }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .card-actions-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover .card-actions-hover { opacity: 1; }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 13px;
+    backdrop-filter: blur(4px);
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+  .card-date { font-size: 12px; color: var(--muted); }
+  .card-link {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .card-link:hover { opacity: 0.75; }
+
+  /* ADD PROJECT CARD */
+  .add-card {
+    background: transparent;
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 12px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    padding: 2rem;
+    text-align: center;
+  }
+  .add-card:hover { border-color: var(--accent); background: rgba(200,255,0,0.03); }
+  .add-card .add-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .add-card:hover .add-icon { color: var(--accent); border-color: var(--accent); }
+  .add-card p { color: var(--muted); font-size: 14px; transition: color 0.2s; }
+  .add-card:hover p { color: var(--text); }
+
+  /* STATS */
+  .stats-bar {
+    display: flex;
+    gap: 2rem;
+    padding: 1rem 3rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.04em;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal h2 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.12); }
+
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-group select option { background: #1a1a1a; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .tags-input-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px;
+    min-height: 44px;
+    cursor: text;
+    transition: border-color 0.2s;
+  }
+  .tags-input-wrap:focus-within { border-color: var(--accent); }
+  .tag-item {
+    background: rgba(200,255,0,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(200,255,0,0.3);
+    border-radius: 4px;
+    font-size: 12px;
+    padding: 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tag-remove { cursor: pointer; font-size: 14px; line-height: 1; }
+  .tag-remove:hover { color: #fff; }
+  #tag-input {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    min-width: 100px;
+    flex: 1;
+    padding: 2px 4px;
+  }
+
+  .form-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .modal-footer { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .empty-state .emoji { font-size: 3rem; }
+  .empty-state p { color: var(--muted); font-size: 15px; }
+
+  /* DELETE CONFIRM */
+  .delete-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .delete-overlay.open { display: flex; }
+  .delete-modal {
+    background: var(--surface);
+    border: 1px solid rgba(255,60,60,0.3);
+    border-radius: 14px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  .delete-modal h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .delete-modal p { color: var(--muted); font-size: 14px; margin-bottom: 1.5rem; }
+  .delete-modal .del-actions { display: flex; gap: 0.75rem; justify-content: center; }
+  .btn-danger {
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-danger:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 5rem;
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { color: var(--muted); font-size: 13px; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .project-card { animation: fadeUp 0.35s ease both; }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero, .filters-section, .grid-section, .stats-bar { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">port<span>.</span>folio</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="btn-primary" onclick="openModal()">+ Agregar proyecto</button>
+</nav>
+
+<section class="hero">
+  <span class="hero-tag">✦ Portafolio</span>
+  <h1>Mis proyectos <em>creativos</em> & técnicos</h1>
+  <p>Una colección de trabajos que muestran mi trayectoria, habilidades y visión. Desde diseño hasta código, cada proyecto cuenta una historia.</p>
+  <div class="hero-actions">
+    <a href="#proyectos" class="btn-primary">Ver proyectos ↓</a>
+    <a href="#contacto" class="btn-ghost">Contáctame</a>
+  </div>
+</section>
+
+<div class="stats-bar" id="stats-bar">
+  <div class="stat">
+    <span class="stat-num" id="stat-total">0</span>
+    <span class="stat-label">Proyectos</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="stat-web">0</span>
+    <span class="stat-label">Web</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="stat-mobile">0</span>
+    <span class="stat-label">Mobile</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="stat-data">0</span>
+    <span class="stat-label">Data / IA</span>
+  </div>
+</div>
+
+<section id="proyectos" style="scroll-margin-top: 80px;">
+  <div class="filters-section">
+    <div class="filter-pills" id="pills">
+      <button class="pill active" data-filter="all">Todos</button>
+      <button class="pill" data-filter="web">Web</button>
+      <button class="pill" data-filter="mobile">Mobile</button>
+      <button class="pill" data-filter="data">Data / IA</button>
+      <button class="pill" data-filter="design">Diseño</button>
+      <button class="pill" data-filter="other">Otro</button>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search" type="text" placeholder="Buscar proyectos..." oninput="renderCards()">
+    </div>
+  </div>
+
+  <div class="grid-section">
+    <div class="projects-grid" id="grid">
+      <!-- cards rendered by JS -->
+    </div>
+    <div class="empty-state" id="empty">
+      <div class="emoji">🔍</div>
+      <p>No se encontraron proyectos. ¡Prueba otro filtro o agrega uno nuevo!</p>
+      <button class="btn-primary" onclick="openModal()" style="margin-top: 0.5rem;">+ Agregar proyecto</button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL: Agregar / Editar proyecto -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modal-title">Nuevo proyecto</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre del proyecto *</label>
+        <input id="f-name" type="text" placeholder="Mi proyecto increíble">
+      </div>
+      <div class="form-group">
+        <label>Categoría *</label>
+        <select id="f-cat">
+          <option value="web">🌐 Web</option>
+          <option value="mobile">📱 Mobile</option>
+          <option value="data">📊 Data / IA</option>
+          <option value="design">🎨 Diseño</option>
+          <option value="other">🔧 Otro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Descripción</label>
+      <textarea id="f-desc" placeholder="Describe brevemente en qué consiste el proyecto, qué problema resuelve y qué aprendiste..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>URL del proyecto</label>
+        <input id="f-url" type="url" placeholder="https://mi-proyecto.com">
+      </div>
+      <div class="form-group">
+        <label>URL del repositorio</label>
+        <input id="f-repo" type="url" placeholder="https://github.com/...">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tecnologías / etiquetas</label>
+      <div class="tags-input-wrap" id="tags-wrap" onclick="document.getElementById('tag-input').focus()">
+        <input id="tag-input" type="text" placeholder="Escribe y presiona Enter...">
+      </div>
+      <p class="form-hint">Presiona Enter o coma para agregar una etiqueta</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Emoji del proyecto</label>
+        <input id="f-emoji" type="text" placeholder="🚀" maxlength="4">
+        <p class="form-hint">Un emoji que represente tu proyecto</p>
+      </div>
+      <div class="form-group">
+        <label>Año</label>
+        <input id="f-year" type="number" placeholder="2024" min="2000" max="2030">
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn-primary" onclick="saveProject()">Guardar proyecto</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Eliminar -->
+<div class="delete-overlay" id="delete-overlay" onclick="closeDelete(event)">
+  <div class="delete-modal">
+    <h3>¿Eliminar proyecto?</h3>
+    <p>Esta acción no se puede deshacer. El proyecto será eliminado permanentemente.</p>
+    <div class="del-actions">
+      <button class="btn-ghost" onclick="closeDeleteModal()">Cancelar</button>
+      <button class="btn-danger" onclick="confirmDelete()">Sí, eliminar</button>
+    </div>
+  </div>
+</div>
+
+<footer id="contacto">
+  <p>Hecho con ♥ · <span id="year-footer"></span></p>
+  <div style="display: flex; gap: 1rem;">
+    <a href="#" class="btn-ghost" style="font-size:13px; padding: 0.5rem 1rem;">GitHub</a>
+    <a href="#" class="btn-ghost" style="font-size:13px; padding: 0.5rem 1rem;">LinkedIn</a>
+    <a href="#" class="btn-ghost" style="font-size:13px; padding: 0.5rem 1rem;">Contacto</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year-footer').textContent = new Date().getFullYear();
+
+  const CAT_LABELS = { web: '🌐 Web', mobile: '📱 Mobile', data: '📊 Data / IA', design: '🎨 Diseño', other: '🔧 Otro' };
+  const CAT_THUMB = { web: 'thumb-web', mobile: 'thumb-mobile', data: 'thumb-data', design: 'thumb-design', other: 'thumb-other' };
+  const DEFAULT_EMOJI = { web: '🌐', mobile: '📱', data: '📊', design: '🎨', other: '🔧' };
+
+  let projects = JSON.parse(localStorage.getItem('portfolio_projects') || '[]');
+
+  // Sample projects if empty
+  if (projects.length === 0) {
+    projects = [
+      { id: 1, name: 'App de gestión de tareas', cat: 'web', desc: 'Aplicación web full-stack para gestionar tareas con autenticación, etiquetas y vistas Kanban. Desarrollada con React y Node.js.', url: '', repo: '', tags: ['React', 'Node.js', 'MongoDB'], emoji: '✅', year: 2024 },
+      { id: 2, name: 'Análisis de datos climáticos', cat: 'data', desc: 'Dashboard interactivo que visualiza tendencias climáticas históricas usando Python y Plotly. Integra datos de APIs públicas.', url: '', repo: '', tags: ['Python', 'Plotly', 'Pandas'], emoji: '🌡️', year: 2024 },
+      { id: 3, name: 'Diseño de marca personal', cat: 'design', desc: 'Sistema de identidad visual completo: logotipo, paleta de colores, tipografía y guía de estilo para una marca personal.', url: '', repo: '', tags: ['Figma', 'Branding', 'UI/UX'], emoji: '🎨', year: 2023 },
+    ];
+    save();
+  }
+
+  let currentFilter = 'all';
+  let editingId = null;
+  let deletingId = null;
+  let currentTags = [];
+
+  function save() {
+    localStorage.setItem('portfolio_projects', JSON.stringify(projects));
+  }
+
+  function getFiltered() {
+    const q = document.getElementById('search').value.toLowerCase().trim();
+    return projects.filter(p => {
+      const matchCat = currentFilter === 'all' || p.cat === currentFilter;
+      const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q));
+      return matchCat && matchQ;
+    });
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('empty');
+    const filtered = getFiltered();
+    grid.innerHTML = '';
+
+    if (filtered.length === 0) {
+      empty.style.display = 'flex';
+    } else {
+      empty.style.display = 'none';
+    }
+
+    filtered.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.style.animationDelay = `${i * 0.05}s`;
+      const emoji = p.emoji || DEFAULT_EMOJI[p.cat] || '📁';
+      const tagsHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      const urlBtn = p.url ? `<a class="card-link" href="${p.url}" target="_blank">Ver demo →</a>` : `<a class="card-link" href="#" style="opacity:0.3;pointer-events:none;">Sin demo</a>`;
+
+      card.innerHTML = `
+        <div class="card-thumb">
+          <div class="card-thumb-inner ${CAT_THUMB[p.cat] || 'thumb-other'}">${emoji}</div>
+          <span class="card-badge">${CAT_LABELS[p.cat] || p.cat}</span>
+          <div class="card-actions-hover">
+            <button class="icon-btn" title="Editar" onclick="openEditModal(${p.id})">✏️</button>
+            ${p.url ? `<button class="icon-btn" title="Ver demo" onclick="window.open('${p.url}','_blank')">🔗</button>` : ''}
+            ${p.repo ? `<button class="icon-btn" title="Repositorio" onclick="window.open('${p.repo}','_blank')">💻</button>` : ''}
+            <button class="icon-btn" title="Eliminar" onclick="openDeleteModal(${p.id})">🗑️</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${p.name}</div>
+          <div class="card-desc">${p.desc || 'Sin descripción.'}</div>
+          <div class="card-tags">${tagsHTML}</div>
+          <div class="card-footer">
+            <span class="card-date">${p.year || ''}</span>
+            ${urlBtn}
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    // Add card
+    const addCard = document.createElement('div');
+    addCard.className = 'add-card';
+    addCard.onclick = openModal;
+    addCard.innerHTML = `<div class="add-icon">+</div><p>Agregar nuevo proyecto</p>`;
+    grid.appendChild(addCard);
+
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('stat-total').textContent = projects.length;
+    document.getElementById('stat-web').textContent = projects.filter(p => p.cat === 'web').length;
+    document.getElementById('stat-mobile').textContent = projects.filter(p => p.cat === 'mobile').length;
+    document.getElementById('stat-data').textContent = projects.filter(p => p.cat === 'data').length;
+  }
+
+  // Filter pills
+  document.getElementById('pills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderCards();
+  });
+
+  // MODAL
+  function openModal() {
+    editingId = null;
+    currentTags = [];
+    document.getElementById('modal-title').textContent = 'Nuevo proyecto';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-cat').value = 'web';
+    document.getElementById('f-desc').value = '';
+    document.getElementById('f-url').value = '';
+    document.getElementById('f-repo').value = '';
+    document.getElementById('f-emoji').value = '';
+    document.getElementById('f-year').value = new Date().getFullYear();
+    renderTagsInput();
+    document.getElementById('modal').classList.add('open');
+    setTimeout(() => document.getElementById('f-name').focus(), 100);
+  }
+
+  function openEditModal(id) {
+    const p = projects.find(x => x.id === id);
+    if (!p) return;
+    editingId = id;
+    currentTags = [...p.tags];
+    document.getElementById('modal-title').textContent = 'Editar proyecto';
+    document.getElementById('f-name').value = p.name;
+    document.getElementById('f-cat').value = p.cat;
+    document.getElementById('f-desc').value = p.desc;
+    document.getElementById('f-url').value = p.url || '';
+    document.getElementById('f-repo').value = p.repo || '';
+    document.getElementById('f-emoji').value = p.emoji || '';
+    document.getElementById('f-year').value = p.year || '';
+    renderTagsInput();
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function saveProject() {
+    const name = document.getElementById('f-name').value.trim();
+    if (!name) { document.getElementById('f-name').focus(); return; }
+    const data = {
+      name,
+      cat: document.getElementById('f-cat').value,
+      desc: document.getElementById('f-desc').value.trim(),
+      url: document.getElementById('f-url').value.trim(),
+      repo: document.getElementById('f-repo').value.trim(),
+      tags: [...currentTags],
+      emoji: document.getElementById('f-emoji').value.trim(),
+      year: parseInt(document.getElementById('f-year').value) || new Date().getFullYear(),
+    };
+
+    if (editingId) {
+      const idx = projects.findIndex(p => p.id === editingId);
+      if (idx !== -1) projects[idx] = { ...projects[idx], ...data };
+    } else {
+      data.id = Date.now();
+      projects.unshift(data);
+    }
+
+    save();
+    closeModal();
+    renderCards();
+  }
+
+  // Tags input
+  function renderTagsInput() {
+    const wrap = document.getElementById('tags-wrap');
+    wrap.innerHTML = '';
+    currentTags.forEach((t, i) => {
+      const span = document.createElement('span');
+      span.className = 'tag-item';
+      span.innerHTML = `${t}<span class="tag-remove" onclick="removeTag(${i})">×</span>`;
+      wrap.appendChild(span);
+    });
+    const input = document.createElement('input');
+    input.id = 'tag-input';
+    input.type = 'text';
+    input.placeholder = currentTags.length ? '' : 'Escribe y presiona Enter...';
+    input.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ',') && input.value.trim()) {
+        e.preventDefault();
+        const val = input.value.trim().replace(/,$/, '');
+        if (val && !currentTags.includes(val)) currentTags.push(val);
+        renderTagsInput();
+      } else if (e.key === 'Backspace' && !input.value && currentTags.length) {
+        currentTags.pop();
+        renderTagsInput();
+      }
+    });
+    wrap.appendChild(input);
+  }
+
+  function removeTag(i) {
+    currentTags.splice(i, 1);
+    renderTagsInput();
+  }
+
+  // Delete
+  function openDeleteModal(id) {
+    deletingId = id;
+    document.getElementById('delete-overlay').classList.add('open');
+  }
+
+  function closeDeleteModal() {
+    deletingId = null;
+    document.getElementById('delete-overlay').classList.remove('open');
+  }
+
+  function closeDelete(e) {
+    if (e.target === document.getElementById('delete-overlay')) closeDeleteModal();
+  }
+
+  function confirmDelete() {
+    if (deletingId) {
+      projects = projects.filter(p => p.id !== deletingId);
+      save();
+      renderCards();
+    }
+    closeDeleteModal();
+  }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); closeDeleteModal(); }
+  });
+
+  renderCards();
+</script>
+</body>
+</html>
